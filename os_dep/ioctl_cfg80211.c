@@ -5183,6 +5183,9 @@ exit:
 static int cfg80211_rtw_tdls_mgmt(struct wiphy *wiphy,
 	struct net_device *ndev,
 	u8 *peer,
+#if defined(RTW_CFG80211_TDLS_LINK_ID)
+	int link_id,
+#endif
 	u8 action_code,
 	u8 dialog_token,
 	u16 status_code,
