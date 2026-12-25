@@ -283,6 +283,16 @@ endif
 
 ifneq ($(KERNELRELEASE),)
 
+# Detect backported cfg80211 API changes from the target kernel's headers
+# instead of relying on LINUX_VERSION_CODE (e.g. Ubuntu 6.8.0-147+).
+ifeq ($(shell awk '/\*tdls_mgmt/,/;/ { if (/int link_id/) { print "y"; exit } }' $(srctree)/include/net/cfg80211.h 2>/dev/null), y)
+ccflags-y += -DRTW_CFG80211_TDLS_LINK_ID
+endif
+
+ifeq ($(shell awk '/@drvwrap/ { print "y"; exit }' $(srctree)/include/linux/usb.h), y)
+ccflags-y += -DRTW_USB_HAS_DRVWRAP
+endif
+
 rtk_core :=	core/rtw_cmd.o \
 		core/rtw_security.o \
 		core/rtw_debug.o \
